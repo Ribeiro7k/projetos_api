@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Funcionários</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Funcionários</h2>
+
+    <!-- Área onde os cards serão inseridos -->
+    <div class="row" id="lista-funcionarios"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      fetch("https://randomuser.me/api/?results=6")
+        .then(response => response.json())
+        .then(data => {
+
+          const funcionarios = data.results;
+          const container = document.getElementById("lista-funcionarios");
+
+          funcionarios.forEach(pessoa => {
+
+            // Criando coluna
+            const col = document.createElement("div");
+            col.className = "col-md-4 mb-4";
+
+            // Criando card
+            col.innerHTML = `
+              <div class="card h-100 shadow">
+                <img src="${pessoa.picture.large}" class="card-img-top" alt="Foto">
+                
+                <div class="card-body text-center">
+                  <h5 class="card-title">
+                    ${pessoa.name.first} ${pessoa.name.last}
+                  </h5>
+                  
+                  <p class="card-text">
+                    🌍 ${pessoa.location.country}
+                  </p>
+
+                  <a href="#" class="btn btn-primary">
+                    ${pessoa.email}
+                  </a>
+                </div>
+              </div>
+            `;
+
+            container.appendChild(col);
+          });
+
+        })
+        .catch(error => {
+          console.error("Erro ao buscar usuários:", error);
+        });
+
+    });
+  </script>
+
+</body>
+</html>
